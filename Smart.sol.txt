@@ -1,0 +1,121 @@
+
+ // SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+contract Practical4 {
+
+    // 1. Getter and Setter
+    uint age = 10;
+
+    function getter() public view returns(uint) {
+        return age;
+    }
+
+    function setter() public {
+        age++;
+    }
+
+    // 2. Constructor
+    uint public count;
+
+    constructor(uint n) {
+        count = n;
+    }
+
+    // 3. Loops
+    uint[3] public arr;
+
+    function Forloop() public {
+        for(uint i = 0; i < 3; i++) {
+            arr[i] = i;
+        }
+    }
+
+    function Whileloop() public {
+        uint i = 0;
+        while(i < 3) {
+            arr[i] = i;
+            i++;
+        }
+    }
+
+    // 4. If-else
+    function check(int a) public pure returns(string memory) {
+        if(a > 0)
+            return "Greater than zero";
+        else if(a == 0)
+            return "Equal to zero";
+        else
+            return "Less than zero";
+    }
+
+    // 5. Static Array
+    uint[4] public staticArr = [10, 20, 30, 40];
+
+    function setArray(uint index, uint value) public {
+        staticArr[index] = value;
+    }
+
+    function length() public view returns(uint) {
+        return staticArr.length;
+    }
+
+    // 6. Dynamic Array
+    uint[] public dynamicArr;
+
+    function PushElement(uint item) public {
+        dynamicArr.push(item);
+    }
+
+    function PopElement() public {
+        dynamicArr.pop();
+    }
+
+    function Length() public view returns(uint) {
+        return dynamicArr.length;
+    }
+
+    // 7. Structure
+    struct Student {
+        uint rollNo;
+        string name;
+    }
+
+    Student public s1;
+
+    function changeValue(uint rollNo, string memory name) public {
+        s1 = Student(rollNo, name);
+    }
+
+    // 8. CRUD Operations
+    struct User {
+        uint id;
+        string name;
+    }
+
+    mapping(uint => User) public users;
+    mapping(uint => bool) public exists;
+    uint public nextId;
+
+    function Create(string memory name) public {
+        users[nextId] = User(nextId, name);
+        exists[nextId] = true;
+        nextId++;
+    }
+
+    function Read(uint id) public view returns(uint, string memory) {
+        require(exists[id], "User not found");
+        return (users[id].id, users[id].name);
+    }
+
+    function Update(uint id, string memory name) public {
+        require(exists[id], "User not found");
+        users[id].name = name;
+    }
+
+    function Delete(uint id) public {
+        require(exists[id], "User not found");
+        delete users[id];
+        delete exists[id];
+    }
+}
